@@ -13,4 +13,3 @@ downloads/
 __pycache__/
 *.py[cod]
 .DS_Store
-docs/previews/_before-*.png
