@@ -1,0 +1,202 @@
+--- a/js/game.js
++++ b/js/game.js
+@@ -1,3 +1,4 @@
++// Modified by Wolf3D Scriptable Port contributors (2026-12-04 and 2026-12-05). See patches/ and NOTICE.md.
+ /*
+ * ===========================================================================
+ * 
+@@ -49,6 +50,8 @@
+         gd_hard         : 3
+     });
+ 
++    // Pocket: only redraw after the 30 Hz simulation advanced (or input/resize forced it).
++    var simVersion = 1, drawnVersion = 0;
+     var rendering = false,
+         playing = false,
+         fsInit = false,
+@@ -215,6 +218,7 @@
+                 level = game.level,
+                 lives, score,
+                 tics = calcTics();
++            if (tics > 0) simVersion++;
+             
+             if (player.playstate != Wolf.ex_dead) {
+                 updatePlayerControls(player, tics);
+@@ -241,6 +245,7 @@
+                             game.level = Wolf.Level.reload(level);
+                             Wolf.Level.scanInfoPlane(game.level, game.skill); // Spawn items/guards
+                             game.player = Wolf.Player.spawn(game.level.spawn, game.level, game.skill);
++                            Pocket.applyCheats(game);
+                             game.player.lives = lives - 1;
+                             game.player.score = score;
+                             game.player.startScore = score;
+@@ -348,7 +353,7 @@
+      * @private
+      * @param {object} game The game object
+      */
+-    function gameOver(game) {
++    function classicGameOver(game) {
+         playing = false;
+         rendering = false;
+         
+@@ -403,6 +408,12 @@
+             delta = (now - lastTimeCount) / 1000,
+             tics = Math.floor(ticsPerSecond * delta);
+ 
++        // Cap catch-up after the page was suspended or stalled, so the game
++        // does not simulate seconds of play in one frame.
++        if (tics > 10 || tics < 0) {
++            lastTimeCount = now;
++            return tics < 0 ? 0 : 10;
++        }
+         lastTimeCount += (tics * 1000 / ticsPerSecond) >> 0;
+         
+         return tics;
+@@ -436,7 +447,7 @@
+      */
+     function updateHUD(game, tics) {
+         var player = game.player,
+-            frame = player.weapon * 4 + player.weaponFrame;
++            frame = player.weapon * 5 + player.weaponFrame;
+ 
+         if (player.playstate == Wolf.ex_dead || player.playstate == Wolf.ex_victory) {
+             $("#game .renderer .player-weapon").css("display", "none");
+@@ -464,7 +475,7 @@
+         updateStat("score", player.score);
+         updateStat("floor", game.levelNum+1);
+         
+-        drawFace(player, tics);
++        Pocket.hud(game,frame);
+     }
+     
+     /**
+@@ -583,7 +594,8 @@
+             if (!rendering) {
+                 return;
+             }
+-            if (!paused) {
++            if (!paused && simVersion !== drawnVersion) {
++                drawnVersion = simVersion;
+                 updateScreen(game);
+             }
+             hndRender = requestAnimationFrame(nextFrame);
+@@ -616,21 +628,16 @@
+         
+         Wolf.Level.load(episode.levels[game.levelNum].file, function(error, level) {
+             if (error) {
+-                throw error;
++                Pocket.error(error);
++                return;
+             }
+             
+             $("#game .renderer .floor").css({
+-                "background-color" : "rgb("
+-                    + level.floor[0] + ","
+-                    + level.floor[1] + ","
+-                    + level.floor[2] + ")"
++                "background-color" : "rgb("+Pocket.floor(game,level).join(",")+")"
+             });
+             
+             $("#game .renderer .ceiling").css({
+-                "background-color" : "rgb("
+-                    + level.ceiling[0] + ","
+-                    + level.ceiling[1] + ","
+-                    + level.ceiling[2] + ")"
++                "background-color" : "rgb("+Pocket.ceiling(game,level).join(",")+")"
+             });
+             
+            
+@@ -648,7 +655,7 @@
+             
+             $("#game .loading").show();
+ 
+-            preloadLevelAssets(level, function() {
++            (function() {
+                 
+                 Wolf.Sound.startMusic(level.music);
+                 
+@@ -663,13 +670,14 @@
+                 startGameCycle(game);
+                 startRenderCycle(game);
+                 Wolf.Input.reset();
+-                Wolf.Input.lockPointer();
++                // Touch mode does not take ownership of the pointer.
+                 
+                 $("#game .loading").hide();
+                 $("#game").focus();
+                 $("#game .renderer .player-weapon").show();
+                 keyInputActive = true;
+-            });
++                Pocket.loaded(game);
++            })();
+ 
+         });
+     }
+@@ -730,7 +738,7 @@
+             files[i] = "preload!timeout=5!" + files[i];
+         }
+         
+-        if (files.length) {
++        if (files.length && typeof Modernizr !== "undefined" && Modernizr.load) {
+             Modernizr.load({
+                 load : files,
+                 complete : callback
+@@ -808,7 +816,7 @@
+      * @memberOf Wolf.Game
+      * @param {object} game The game object.
+      */
+-    function startIntermission(game, delay) {
++    function classicIntermission(game, delay) {
+         var episode = Wolf.Episodes[game.episodeNum],
+             parTime = episode.levels[game.levelNum].partime * 60,
+             bonus = 0,
+@@ -1034,7 +1042,7 @@
+      * @param {string} text The notification
+      */
+     function notify(text) {
+-        Wolf.log(text);
++        Pocket.toast(text);
+     }
+     
+     /**
+@@ -1319,7 +1327,33 @@
+     }
+     */
+    
++    function startIntermission(game) { endGame(); Pocket.complete(game); }
++    function gameOver(game) { endGame(); Pocket.lose(); }
++    function restoreSnapshot(game) {
++        endGame();
++        currentGame = game;
++        var level = game.level;
++        if (Number.isFinite(game.savedAt)) {
++            level.state.startTime += Math.max(0,Date.now()-game.savedAt);
++        }
++        Wolf.Input.reset();
++        $("#game .renderer .floor").css("background-color","rgb("+Pocket.floor(game,level).join(",")+")");
++        $("#game .renderer .ceiling").css("background-color","rgb("+Pocket.ceiling(game,level).join(",")+")");
++        $("#game .renderer .death, #game .renderer .damage-flash, #game .renderer .bonus-flash").hide();
++        $("#game").show();
++        keyInputActive = true;
++        playing = true;
++        startGameCycle(game);
++        startRenderCycle(game);
++        Pocket.loaded(game);
++    }
++
++
+     return {
++        stop: endGame,
++        invalidate : function() { simVersion++; },
++        restoreSnapshot: restoreSnapshot,
++        setPaused : function(want) { if (paused !== want && playing) togglePause(); },
+         startGame : startGame,
+         startLevel : startLevel,
+         startIntermission : startIntermission,
+@@ -1348,4 +1382,4 @@
+         */
+     };
+ 
+-})();
+\ No newline at end of file
++})();

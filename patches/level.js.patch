@@ -1,0 +1,31 @@
+--- a/js/level.js
++++ b/js/level.js
+@@ -1,3 +1,4 @@
++// Modified by Wolf3D Scriptable Port contributors (2026-12-04 and 2026-12-05). See patches/ and NOTICE.md.
+ /*
+ * ===========================================================================
+ * 
+@@ -220,7 +221,7 @@
+             throw new Error("File signature does not match MAP_SIGNATURE");
+         }
+         
+-        rle = F.readUInt16(file);
++        var rle = F.readUInt16(file);
+         
+         level.width = F.readUInt16(file);
+         level.height = F.readUInt16(file);
+@@ -504,6 +505,7 @@
+             var level;
+             if (error) {
+                 callback(error);
++                return;
+             }
+             try {
+                 level = parseMapData(file);
+@@ -1131,4 +1133,4 @@
+         checkLine : checkLine
+     };
+ 
+-})();
+\ No newline at end of file
++})();

@@ -1,0 +1,12 @@
+{
+  "name": "wolf3d-scriptable-port",
+  "version": "0.1.2",
+  "private": true,
+  "license": "GPL-2.0-or-later",
+  "scripts": {
+    "build": "python3 tools/build.py",
+    "verify": "python3 tools/verify.py && sh tools/check_patches.sh && python3 tools/check_skin_gaps.py",
+    "smoke": "node tools/smoke_test.js release/wolf3d-scriptable-port.page.html docs/previews"
+  },
+  "devDependencies": { "puppeteer-core": "^23.0.0" }
+}

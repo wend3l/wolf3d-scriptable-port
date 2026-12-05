@@ -1,0 +1,280 @@
+*{box-sizing:border-box} [hidden]{display:none!important} body{margin:0;background:#0b1216;color:#ecf2e8;font:15px system-ui,sans-serif;color-scheme:dark;min-height:100dvh} button{color:inherit;cursor:pointer;font:inherit}
+#shell{max-width:540px;margin:auto;padding:16px 14px max(20px,env(safe-area-inset-bottom));padding-top:max(12px,env(safe-area-inset-top))}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}.kicker,.mark,#hud small{color:#9cb1ad;font:700 10px ui-monospace,monospace;letter-spacing:.14em;margin:0}.mark{color:#edbd79}h1{font:900 clamp(20px,6vw,29px)/1.08 ui-monospace,monospace;margin:3px 0 0}
+#stage{position:relative;width:100%;aspect-ratio:2;background:#131e23;border:2px solid #557570;overflow:hidden;border-radius:8px 8px 0 0;overscroll-behavior:contain;touch-action:none}
+#game{display:none;position:absolute;top:0;left:0;transform-origin:top left;width:608px;height:304px;overflow:hidden}
+.renderer{position:relative;overflow:hidden;isolation:isolate;background:#252d30;image-rendering:pixelated}
+.renderer .ceiling,.renderer .floor{position:absolute;left:0;width:100%;height:50%}.ceiling{top:0}.floor{bottom:0}
+.renderer .sprite,.renderer .sprite>div{position:absolute;overflow:hidden;background-size:100% 100%}
+.renderer .overlay,.player-weapon{position:absolute;display:none;pointer-events:none;z-index:99999999}.renderer .overlay{inset:0}.damage-flash{background:#d53e2c66}.bonus-flash{background:#fded9760}.pause.overlay{display:none!important}
+.player-weapon{width:192px;height:192px;bottom:-7px;left:208px;background-size:contain;background-repeat:no-repeat;background-position:center bottom!important}
+#game.classic .player-weapon{width:256px;height:256px;left:176px}
+#cover{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:linear-gradient(140deg,#0c171dda,#243f3dea);padding:8px;z-index:2}
+#cover h2{margin:3px 0 7px;font-size:clamp(20px,6vw,32px);letter-spacing:-.05em}#pickFromTitle{margin-left:6px;background:#244144;border-color:#608785;color:#e7f0e4}
+body.floor-open{overflow:hidden}
+#floorDialog{position:fixed;inset:0;z-index:10000;background:#080e12dc;display:grid;place-items:center;padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom));}
+.floor-panel{display:flex;flex-direction:column;width:min(100%,430px);max-height:100%;min-height:0;background:#14262b;color:#e9f1e8;border:1px solid #589087;border-radius:15px;box-shadow:0 12px 50px #000b;padding:14px;gap:12px}
+.floor-top h2{font-size:24px;line-height:1.1;margin:4px 0 0}.floor-top p{margin:0}.floor-note{color:#b6cac5;font-size:13px;margin:0}
+#floorButtons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;overflow:auto;overscroll-behavior:contain;padding:3px;min-height:0}
+#floorButtons button,#floorCancel{min-height:47px;border:1px solid #50736f;border-radius:7px;background:#254146;color:#f4f5e6;font-weight:750;touch-action:manipulation}
+#floorButtons button.current{border-color:#ebaf67;background:#624233;color:#ffe1b7}
+#floorButtons button:active,#floorCancel:active{background:#426962}
+#floorButtons button:focus-visible,#floorCancel:focus-visible{outline:2px solid #ffd89c;outline-offset:1px}
+#floorCancel{width:100%;background:#1e3239;flex-shrink:0}
+#cover p{margin:0 0 12px;font-size:13px;color:#c0d2ca}.accent{background:#e5ac68;border:1px solid #f8d099;border-radius:5px;padding:10px 16px;color:#161613;font-weight:800}
+#hud{display:grid;grid-template-columns:repeat(4,1fr);background:#19272a;border:1px solid #36504f;border-top:0;border-radius:0 0 7px 7px;padding:7px 0;text-align:center}
+#hud div+div{border-left:1px solid #36504f}#hud output{display:block;font:800 21px/1.05 ui-monospace,monospace;color:#ffdc9f;margin-top:3px}
+#toast{height:30px;margin:6px 0 0;text-align:center;font:600 12px ui-monospace,monospace;color:#aebfbc}
+#controls{margin:2px 0 16px;display:flex;justify-content:space-between;align-items:center;gap:8px;user-select:none;-webkit-user-select:none;touch-action:none}
+.pad{display:grid;grid-template:repeat(3,clamp(43px,13vw,61px))/repeat(3,clamp(43px,13vw,61px));gap:4px}.pad button,.actions button,.utility button{background:#1c3036;border:1px solid #466066;border-radius:8px;font-weight:800;touch-action:none;-webkit-tap-highlight-color:transparent}
+.pad button{font-size:24px}.pad [data-key=UP]{grid-area:1/2}.pad [data-key=LEFT]{grid-area:2/1}.pad [data-key=RIGHT]{grid-area:2/3}.pad [data-key=DOWN]{grid-area:3/2}.pad span{grid-area:2/2;align-self:center;text-align:center;color:#7d9693;font-size:10px;letter-spacing:.12em}.actions{display:grid;gap:8px;min-width:98px;width:34%;grid-template-rows:65px 50px}.actions button:first-child{background:#643b32;border-color:#ba7655;color:#ffe6b8}.actions button.held,.pad button.held,.utility button:active{background:#a1c2ad;color:#142321}.actions button:first-child.held{background:#f0ad65;color:#23140e}
+.utility{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.utility button{min-height:41px;font-size:12px}.utility button:disabled,#controls button:disabled{opacity:.55}.foot{color:#8ba5a4;font-size:12px;line-height:1.5;margin:15px 0 0}
+@media(max-height:640px) and (orientation:landscape){#shell{max-width:900px;display:grid;grid-template-columns:minmax(300px,1fr) 253px;gap:5px 14px}header,.foot{grid-column:1/-1}#controls{grid-area:2/2}#hud{grid-area:3/1}#toast{grid-area:4/1}.utility{grid-area:3/2}.pad{grid-template:repeat(3,42px)/repeat(3,42px)}} 
+/* Beige DOS desktop shell, portrait control deck and original VGA art. */
+:root{--case:#ddd2ad;--case-light:#eee5c7;--case-edge:#9b8c67;--ink:#2d312c;--glass:#151b1b;color-scheme:light}
+html,body,button,button *{ -webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+body{background:radial-gradient(ellipse at 48% 0%,#8d8470,#514b41 75%);color:var(--ink)}
+#shell{background:linear-gradient(112deg,#e7debf,#ccbd95);min-height:100dvh;border-inline:1px solid #9a8b6d;box-shadow:0 0 34px #2b281e84}
+header{margin-bottom:11px}header h1{letter-spacing:-.07em;color:#312f27}header .kicker,.mark{color:#5b543d}.mark{border:1px solid #a89a74;padding:4px 7px;border-radius:3px;background:#d4c5a1;white-space:nowrap}
+.mark::before,.splash-led::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#497440;box-shadow:0 0 4px #5c9e56;margin-right:6px;vertical-align:1px}
+#stage{border:5px solid #343934;border-radius:12px 12px 0 0;background:#141918;box-shadow:0 2px 0 #716446}
+#hud{grid-template-columns:repeat(4,minmax(0,1fr));background:#262b28;border:4px solid #343934;border-top:0;min-height:56px;align-items:center;border-radius:0 0 11px 11px;box-shadow:0 3px 0 #ad9e77}
+#hud.has-face{grid-template-columns:repeat(2,minmax(0,1fr)) 43px repeat(2,minmax(0,1fr))}
+#hud div+div{border-left-color:#525749}#hud small{color:#d4caa3;font-size:9px}#hud output{color:#ffdda0}
+#hudFace{justify-self:center;width:28px;height:37px;object-fit:cover;image-rendering:pixelated;border:1px solid #988258;background:#4e413b}
+#toast{color:#504631;margin-top:10px;height:25px}.foot{color:#504a36}.pad span{color:#5d563e;font-family:ui-monospace,monospace;font-weight:800}
+#controls{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;margin-bottom:15px}
+#controls *,#controls svg{touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+#controls button>*{pointer-events:none}
+.pad button,.actions button,.utility button{background:linear-gradient(#f8efd1,#d2c39b);border:1px solid #a49269;border-bottom-color:#65563a;border-radius:7px;color:#292b23;box-shadow:0 3px 0 #847451,inset 0 1px 0 #fff5de;font:800 13px ui-monospace,monospace}
+.pad button svg{width:21px;height:21px;fill:currentColor;vertical-align:middle}
+.actions button:first-child{color:#fff0cc;background:linear-gradient(#985341,#733427);border-color:#672f25;box-shadow:0 3px 0 #56362a,inset 0 1px 0 #b97863}
+.actions button:last-child{font-size:15px}
+.actions button.held,.pad button.held,.utility button:active{background:#b1a27a;box-shadow:0 1px 0 #77694d;transform:translateY(2px);color:#26291e}
+.actions button:first-child.held{background:#652c20;color:#fff0cc}
+button:focus-visible{outline:2px solid #295d50;outline-offset:2px}
+#floorDialog,#splash{background:#29251fdd}
+.floor-panel,.boot-case{background:linear-gradient(120deg,#efe5c6,#cab990);color:var(--ink);border:1px solid #a39572}
+.floor-top .kicker{color:#675d40}.floor-note{color:#554d35}
+#floorButtons button,#floorCancel,.boot-key{background:linear-gradient(#fbf1d5,#d8c99f);color:#292c24;border:1px solid #a89469;box-shadow:0 2px 0 #7e6c49,inset 0 1px 0 #fff7df}
+#floorButtons button.current{border-color:#6d5a36;background:#b5a178;color:#222720}
+#floorButtons button:active,#floorCancel:active,.boot-key:active{background:#b5a47d;box-shadow:0 0 0 #7e6c49;transform:translateY(2px)}
+#splash{position:fixed;inset:0;z-index:9000;display:grid;place-items:center;overflow:auto;padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom))}
+.boot-case{width:min(100%,450px);padding:15px;border-radius:16px;box-shadow:0 6px 0 #817153,0 18px 55px #15120dbb}
+.boot-head{display:flex;justify-content:space-between;align-items:center;gap:6px;margin:0 0 10px;font:800 10px ui-monospace,monospace;letter-spacing:.12em;color:#5b513a}
+.boot-display{border:8px solid #353a35;border-bottom-width:10px;border-radius:13px;padding:1px;background:#131818;box-shadow:0 2px 0 #9f906d}
+#splashArt{display:block;width:100%;aspect-ratio:4/3;object-fit:fill;image-rendering:pixelated;border-radius:4px}
+#splashWordmark{display:grid;place-items:center;min-height:190px;color:#f6d48f;text-align:center;font:1000 34px ui-monospace,monospace}
+.boot-meta{display:flex;align-items:center;gap:8px;margin:10px 0 12px;font:750 10px ui-monospace,monospace;letter-spacing:.09em;color:#514c39}
+.boot-meta small{display:block;margin-top:3px;font-size:10px;font-weight:500;letter-spacing:0}
+#splashBoss{width:39px;height:42px;object-fit:contain;image-rendering:pixelated;border-radius:5px;background:#b9a983}
+.boot-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.boot-key{min-height:46px;border-radius:6px;font:800 13px ui-monospace,monospace;touch-action:manipulation}
+.boot-key.primary{background:linear-gradient(#586851,#3b4a37);color:#f4edcd;border-color:#354533;box-shadow:0 2px 0 #2d3727,inset 0 1px 0 #7d8d76}
+@media(max-width:350px){#shell{padding-inline:10px}.mark{font-size:8px}#hud small{letter-spacing:.08em}}
+/* Cross-shaped slide pad. The surface, not the labels, owns the gesture. */
+#dpad{position:relative;isolation:isolate;touch-action:none;-webkit-touch-callout:none}
+#dpad button{touch-action:none}
+#dpad .pad-center{grid-area:2/2;justify-self:center;align-self:center;width:72%;aspect-ratio:1;border-radius:50%;border:2px solid #b6a87e;background:#c9b991}
+.action-letter,.actions button.extra-action{display:none}
+#splashOptions{grid-column:1/-1}
+body[data-skin=handheld]{background:#171a18}
+body[data-skin=handheld] #shell{border-radius:26px;background:linear-gradient(145deg,#eee9d9,#c9c3b2 60%,#d9d4c4);box-shadow:inset 0 1px 2px #fff,0 6px 22px #0009}
+body[data-skin=handheld] #stage{border:8px ridge #8c887d;border-radius:12px 12px 0 0;box-shadow:inset 0 0 12px #000c}
+body[data-skin=handheld] #controls{border:1px solid #a8a395;border-radius:17px;background:linear-gradient(#c5c0b2,#e4dfd0);padding:12px 7px;box-shadow:inset 0 2px 4px #6c675b66;margin-top:4px;gap:9px}
+body[data-skin=handheld] #dpad{gap:0;grid-template:repeat(3,clamp(35px,11vw,54px))/repeat(3,clamp(35px,11vw,54px))}
+body[data-skin=handheld] #dpad::before,body[data-skin=handheld] #dpad::after{content:"";position:absolute;z-index:-1;border-radius:8px;background:#ede8d8;border:1px solid #77756a;box-shadow:0 2px 4px #28272360}
+body[data-skin=handheld] #dpad::before{inset:0 32%}body[data-skin=handheld] #dpad::after{inset:32% 0}
+body[data-skin=handheld] #dpad button{box-shadow:none;border:0;background:transparent;color:#55554b}
+body[data-skin=handheld] #dpad button.held{background:#bcb8a8}
+body[data-skin=handheld] .actions{width:auto;min-width:0;grid-template:repeat(3,clamp(36px,10vw,49px))/repeat(3,clamp(36px,10vw,49px));gap:2px}
+body[data-skin=handheld] .actions button{display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:50%;border:1px solid #6c6a5f;box-shadow:0 2px 4px #31312760,inset 0 1px 0 #fffbef;background:linear-gradient(#f6f1e3,#c8c3b2);color:#34362d;padding:0}
+body[data-skin=handheld] .actions [data-key=X]{grid-area:2/3}body[data-skin=handheld] .actions [data-key=SPACE]{grid-area:3/2}body[data-skin=handheld] .actions [data-key=Z]{grid-area:1/2}body[data-skin=handheld] .actions [data-key=SHIFT]{grid-area:2/1}
+body[data-skin=handheld] .action-letter{display:block;font:800 16px Georgia,serif}
+body[data-skin=handheld] .action-word{font:750 7px ui-monospace,monospace;letter-spacing:0}
+body[data-skin=handheld] .actions button.held{background:#a7a394;transform:translateY(2px)}
+body[data-skin=handheld] .boot-case{background:linear-gradient(120deg,#e6e2d2,#bfbbab);border:1px solid #989280}
+#dosOverlay,#dosLoading{position:fixed;inset:0;z-index:12500;display:grid;place-items:center;padding:max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom));background:#14100de3;color:#f4e2c2}
+.dos-panel{width:min(100%,450px);max-height:100%;min-height:0;display:flex;flex-direction:column;gap:7px;padding:12px 16px 14px;border:9px ridge #7c776b;border-radius:9px;background:linear-gradient(#85211e,#630b0a 70%,#4d0706);box-shadow:0 16px 70px #0008;font-family:ui-monospace,monospace}
+.dos-heading{margin:0;padding:0;display:flex;justify-content:center;align-items:center;min-height:30px}
+.dos-heading h2{color:#f8e0be;font-size:22px;line-height:1.08;margin:0;text-align:center;letter-spacing:.01em}
+#dosBanner{image-rendering:pixelated;max-width:min(190px,100%);max-height:52px}
+#dosItems{display:grid;gap:3px;overflow:auto;min-height:0;overscroll-behavior:contain}
+#dosItems button,#dosBack{width:100%;min-height:36px;display:flex;align-items:center;justify-content:space-between;gap:6px;text-align:left;border:1px solid #a4493c;border-radius:2px;background:#6d1110;color:#f8e3c7;padding:5px 10px;font:800 14px ui-monospace,monospace;touch-action:manipulation}
+#dosItems button[data-active=true]{border-color:#e0a15c;background:#943224;color:#fff2cb}
+#dosItems button:active,#dosItems button:focus-visible,#dosBack:focus-visible{outline:2px solid #f4b56c;outline-offset:-2px;background:#963a26}
+#dosItems button:disabled{opacity:.45}
+#dosItems button span{color:#ffca89;font-size:11px}
+#dosBack{flex-shrink:0;min-height:35px;background:#51201b}
+.dos-hint,#dosStatus{margin:0;color:#edd0ab;font:600 11px/1.35 ui-monospace,monospace}
+#dosStatus:empty{display:none}
+#dosLoading{z-index:14000;background:#171917;pointer-events:auto}
+.load-bezel{width:min(90%,360px);padding:12px;border:6px ridge #86816c;background:#241713}
+#dosLoadingArt{display:block;width:100%;aspect-ratio:2.4;object-fit:contain;image-rendering:pixelated}
+.load-bezel p{font:800 12px ui-monospace,monospace;text-align:center;color:#ffde9e}
+.load-rail{height:8px;border:1px solid #a7743d}.load-rail i{display:block;height:100%;background:#efa853;transform-origin:left;animation:boot-progress .48s linear forwards}
+@keyframes boot-progress{from{transform:scaleX(.04)}to{transform:scaleX(1)}}
+#dosItems .episode-emblem{width:28px;height:17px;object-fit:contain;image-rendering:pixelated;flex:none}
+#skinRig{position:relative;isolation:isolate;margin:auto;aspect-ratio:375/812;width:min(100%, calc((100dvh - 10px) * 375 / 812));overflow:hidden;background:#171914;border-radius:17px}
+#skinArt{position:absolute;inset:0;width:100%;height:100%;user-select:none;-webkit-touch-callout:none;pointer-events:none}
+#skinScreen{position:absolute;display:flex;flex-direction:column;overflow:hidden;background:#131817;border-radius:3px}
+#skinControls{position:absolute;inset:0;pointer-events:none}
+#skinRig #stage{width:100%;min-height:0;flex:1;border:0;border-radius:0;box-shadow:none;aspect-ratio:auto;background:#101413}
+#skinRig #hud{height:31px;min-height:28px;flex:0 0 auto;border:0;border-radius:0;padding:2px 0;box-shadow:none;grid-template-columns:repeat(4,minmax(0,1fr))}
+#skinRig #hud.has-face{grid-template-columns:repeat(2,minmax(0,1fr)) 27px repeat(2,minmax(0,1fr))}
+#skinRig #hudFace{height:26px;width:20px}
+#skinRig #hud small{font-size:7px;letter-spacing:.07em}#skinRig #hud output{font-size:13px;margin-top:1px}
+#skinRig #dpad{position:absolute;display:block;margin:0;padding:0;border:0;z-index:5;isolation:auto;background:transparent;touch-action:none}
+#skinRig #dpad::before,#skinRig #dpad::after,#skinRig #dpad button,#skinRig #dpad .pad-center{display:none}
+#skinRig #dpad.active-pad{background:#f2c06b13;border-radius:22%}
+.skin-key{position:absolute;display:block;pointer-events:auto;z-index:1;background:transparent;border:0;border-radius:6px;padding:0;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-touch-callout:none;color:transparent}
+.skin-key.ui{touch-action:manipulation}
+.skin-key.held,.skin-key:active{background:#72562b42;box-shadow:inset 0 0 0 1px #73542a66}
+.skin-key:focus-visible{outline:2px solid #457466;outline-offset:-1px}
+body[data-supplied=true]{background:#171914}
+body[data-supplied=true] #shell{display:block;padding:0 3px max(env(safe-area-inset-bottom),4px);width:100%;max-width:none;min-height:100dvh;background:#171914;border:0;box-shadow:none}
+body[data-supplied=true] #shell>header,body[data-supplied=true] #shell .foot,body[data-supplied=true] #controls,body[data-supplied=true] #toast{display:none}
+body[data-supplied=true] #utility{margin:5px auto 9px;max-width:395px;padding:0 6px}
+body[data-supplied=true] #utility button{min-height:35px}
+
+body[data-supplied=true] #stage #cover h2{font-size:clamp(14px,4.6vw,23px)}
+body[data-supplied=true] #stage #cover p{font-size:11px;margin-bottom:6px}
+body[data-supplied=true] #stage #cover .accent{padding:5px 9px}
+
+@media(orientation:landscape){#skinRig{width:min(100%,calc((100dvh - 5px)*375/812))}}
+
+#skinRig #dpad.keyboard-pad{clip-path:polygon(33% 0,67% 0,67% 50%,100% 50%,100% 100%,0 100%,0 50%,33% 50%)}
+/* Put the game’s VGA title and in-game Options inside the skin’s real screen. */
+#skinScreen #splash{position:absolute;inset:0;z-index:7;padding:0;background:#141918;display:block;overflow:hidden}
+#skinScreen #splash .boot-case{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;border-radius:0;background:#151818;box-shadow:none}
+#skinScreen #splash .boot-head,#skinScreen #splash .boot-meta{display:none}
+#skinScreen #splash .boot-display{position:absolute;inset:0;border:0;padding:0;border-radius:0;box-shadow:none}
+#skinScreen #splash #splashArt{height:100%;width:100%;aspect-ratio:auto;border-radius:0;object-fit:fill}
+#skinScreen #splash .boot-actions{position:absolute;inset:auto 0 0;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;padding:3px;background:#161511d2}
+#skinScreen #splash #splashOptions{grid-column:auto}
+#skinScreen #splash .boot-key{min-height:26px;font-size:clamp(8px,2.55vw,11px);padding:2px 1px;border-radius:3px}
+body[data-supplied=true] #dosOverlay,body[data-supplied=true] #dosLoading{background:#110e0b50}
+body[data-supplied=true] #dosOverlay .dos-panel,body[data-supplied=true] #dosLoading .load-bezel{
+ position:absolute;left:var(--skin-monitor-x,8vw);top:var(--skin-monitor-y,10vh);width:var(--skin-monitor-w,84vw);height:var(--skin-monitor-h,36vh);
+ max-height:none;margin:0;border-width:2px;border-radius:4px;padding:3px 7px;gap:2px;
+}
+body[data-supplied=true] #dosItems button,body[data-supplied=true] #dosBack{min-height:20px;font-size:clamp(10px,3.2vw,13px);padding:2px 4px}
+body[data-supplied=true] #dosBack{height:19px}
+body[data-supplied=true] .dos-heading{min-height:18px}
+body[data-supplied=true] .dos-heading h2{font-size:14px}
+body[data-supplied=true] #dosBanner{max-height:30px}
+body[data-supplied=true] #dosHint,body[data-supplied=true] #dosStatus{font-size:9px}
+body[data-supplied=true] #dosLoading .load-bezel{display:grid;align-content:center}
+body[data-supplied=true] #dosLoadingArt{max-height:95px}
+/* Keep the displays inside the original bezel; reserve a real two-line HUD. */
+#skinScreen{box-sizing:border-box;padding:1px 1px 3px;background:#222924}
+#skinRig #stage{flex:1 1 0px;min-block-size:0;background:#242722}
+#skinRig #hud{height:auto;min-height:35px;flex:0 0 35px;padding:3px 1px 4px;align-items:stretch;overflow:visible;background:#252b25}
+#skinRig #hud div{min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px}
+#skinRig #hud small{display:block;line-height:9px;font-size:8px;letter-spacing:.07em}
+#skinRig #hud output{display:block;line-height:15px;font-size:15px;margin:0}
+#skinRig #hudFace{height:24px;width:19px;align-self:center}
+#skinRig #dpad.menu-pad-active{background:#d4a35731;border-radius:22%}
+
+/* Only the menu surface catches touch. The case controls remain interactive. */
+#dosOverlay,body[data-supplied=true] #dosOverlay{pointer-events:none;background:#100b0720;outline:none}
+#dosOverlay .dos-panel{
+ pointer-events:auto;position:absolute;left:var(--skin-monitor-x,8vw);top:var(--skin-monitor-y,10vh);
+ width:var(--skin-monitor-w,84vw);height:var(--skin-monitor-h,36vh);max-height:none;
+ margin:0;border-width:2px;border-radius:4px;padding:3px 7px;gap:2px;
+}
+#dosOverlay #dosItems{position:relative}
+#dosOverlay #dosItems button,#dosOverlay #dosBack{min-height:21px;font-size:clamp(10px,3.2vw,13px);padding:2px 6px}
+#dosOverlay #dosBack{height:21px}
+#dosOverlay .dos-heading{min-height:20px}
+#dosOverlay .dos-heading h2{font-size:15px}
+#dosOverlay #dosBanner{max-height:32px}
+#dosOverlay #dosHint,#dosOverlay #dosStatus{font-size:9px}
+#dosOverlay #dosItems button[data-active=true],#dosOverlay #dosBack[data-active=true]{background:#a1442e;border-color:#f2ae68;color:#fff3ce;box-shadow:inset 3px 0 0 #ffcb80}
+body.dos-menu-open #utility{pointer-events:none}
+/* All title and floor choices support the controller, not just Options. */
+#splash [data-pad-selected=true],#floorDialog [data-pad-selected=true]{
+ outline:2px solid #f7bd6b;outline-offset:-2px;background:#655039;color:#fff0cf;
+}
+#stage>#splash{position:absolute;inset:0;z-index:7;padding:0;background:#141918;display:block;overflow:hidden}
+#stage>#splash .boot-case{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;border-radius:0;background:#151818;box-shadow:none}
+#stage>#splash .boot-head,#stage>#splash .boot-meta{display:none}
+#stage>#splash .boot-display{position:absolute;inset:0;border:0;padding:0;border-radius:0;box-shadow:none}
+#stage>#splash #splashArt{height:100%;width:100%;aspect-ratio:auto;border-radius:0;object-fit:contain}
+#stage>#splash .boot-actions{position:absolute;inset:auto 0 0;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;padding:3px;background:#161511d2}
+#stage>#splash #splashOptions{grid-column:auto}
+#stage>#splash .boot-key{min-height:28px;font-size:clamp(8px,2.55vw,11px);padding:2px 1px;border-radius:3px}
+#floorDialog{pointer-events:none;background:#15100a28;outline:none}
+#floorDialog .floor-panel{
+ pointer-events:auto;position:absolute;left:var(--skin-monitor-x,8vw);top:var(--skin-monitor-y,10vh);
+ width:var(--skin-monitor-w,84vw);height:var(--skin-monitor-h,36vh);max-height:none;
+ margin:0;border-radius:4px;padding:3px 7px;gap:3px;
+}
+#floorDialog .floor-top h2{font-size:16px}#floorDialog .floor-top .kicker{font-size:8px}
+#floorDialog .floor-note{font-size:9px}#floorDialog #floorButtons{padding:1px;gap:3px}
+#floorDialog #floorButtons button,#floorDialog #floorCancel{min-height:22px;font-size:11px;padding:2px}
+body.floor-open #utility{pointer-events:none}
+#floorButtons.episode-list{grid-template-columns:1fr;align-content:start}
+#floorButtons.episode-list button{display:flex;align-items:center;gap:5px;text-align:left;padding:2px 4px}
+#floorButtons .episode-emblem{height:17px;width:30px;object-fit:contain;image-rendering:pixelated;flex:none}
+#floorDialog[data-mode=episodes] .floor-panel{background:linear-gradient(#84201d,#580d0a);color:#fff0d6;border-color:#aa6954;font-family:ui-monospace,monospace}
+#floorDialog[data-mode=episodes] .floor-top .kicker,#floorDialog[data-mode=episodes] .floor-note{color:#e5bd92}
+#floorDialog[data-mode=episodes] #floorButtons button,#floorDialog[data-mode=episodes] #floorCancel{background:#60100e;border-color:#9f5547;color:#fff0d6;box-shadow:none}
+#floorDialog[data-mode=episodes] [data-pad-selected=true]{background:#a34b30!important;color:#fff3d7}
+
+/* Match the source artwork silhouette and keep the layout inside iOS safe areas. */
+body[data-supplied=true]{background:#181916}
+body[data-supplied=true] #shell{background:radial-gradient(ellipse at 50% 20%,#45433a,#181916 72%);min-height:100dvh;padding:var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left);display:grid;place-items:center;overflow:hidden;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);--safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px);--safe-left:env(safe-area-inset-left,0px);--safe-right:env(safe-area-inset-right,0px)}
+body[data-supplied=true] #utility{display:none}
+body[data-supplied=true] #skinRig{background:transparent;border-radius:0;width:min(100%,calc((100dvh - var(--safe-top) - var(--safe-bottom)) * 375 / 812));max-width:540px;margin:0}
+#skinScreen{padding:0;border-radius:3px;box-shadow:0 0 0 .5px #20211d}
+#skinRig .skin-key.held,#skinRig .skin-key:active,#skinRig #dpad.active-pad,#skinRig #dpad.menu-pad-active{background:transparent;box-shadow:none}
+#floorStats{margin:6px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px 6px;font:700 clamp(9px,2.5vw,12px) ui-monospace,monospace}
+#floorStats div{padding:2px 3px;background:#68312644;border:1px solid #ba76554d}
+#floorStats dt{color:#e1b49e}#floorStats dd{margin:1px 0;color:#ffe4b0}
+#cover:has(#floorStats:not([hidden])){background:linear-gradient(140deg,#711d16,#41110e);color:#ffdfad}
+
+#hud.original-dos-hud,#skinRig #hud.original-dos-hud{display:block;width:100%;padding:0;min-height:0;height:auto;flex:0 0 auto}
+#hud.original-dos-hud>div,#hud.original-dos-hud>#hudFace,#skinRig #hud.original-dos-hud>div,#skinRig #hud.original-dos-hud>#hudFace{display:none}
+#dosHud{display:block;width:100%;aspect-ratio:8;height:auto;image-rendering:pixelated}
+
+/* Render the supplied artwork at its original aspect ratio. No masking,
+   recoloring, stretching, or compression of the case, and no altered hitboxes. */
+body[data-supplied=true] #skinRig{
+ width:min(100%,calc((100dvh - var(--safe-top) - var(--safe-bottom)) * var(--skin-ratio,.461823)),550px);
+ height:auto;aspect-ratio:var(--skin-ratio,.461823);border-radius:0;background:transparent;
+}
+body[data-supplied=true] #shell{background:#191a17}
+#skinRig #skinArt{border-radius:0;clip-path:none;mix-blend-mode:normal}
+
+/* Menus live on the CRT, not in the viewport: the skin, screen, and their
+   hit targets share one coordinate space even during pinch zoom or resize. */
+#skinScreen :is(#dosOverlay,#floorDialog,#dosLoading){
+ position:absolute;inset:0;padding:0;overflow:hidden;display:block;background:transparent;
+}
+#skinScreen :is(#dosOverlay .dos-panel,#floorDialog .floor-panel,#dosLoading .load-bezel){
+ position:absolute;inset:0;width:100%;height:100%;margin:0;max-height:none;box-shadow:none;
+}
+
+
+
+/* Fit in one view. Only the blank top cap is cropped; the rest of the
+   original skin uses a single uniform scale and the same touch coordinates. */
+#skinViewport{position:fixed;top:0;left:0;width:1px;height:100dvh;visibility:hidden;pointer-events:none}
+body[data-supplied=true]{overflow:hidden}
+body[data-supplied=true] #skinRig[data-trimmed=true]{border-radius:10% 10% 0 0 / 2.8% 2.8% 0 0}
+
+
+/* 0.9.8 auto-fit: the supplied skin is a single fixed layer, scaled uniformly to
+   fit the web view (centred, never cropped, never stretched, never scrollable).
+   Safe-area insets are deliberately ignored, like an edge-to-edge emulator skin
+   whose blank top cap is drawn to sit behind the Dynamic Island. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+#skinViewport{position:fixed;inset:0;width:auto;height:auto;visibility:hidden;pointer-events:none}
+html:has(>body[data-supplied=true]){height:100%;overflow:hidden;overscroll-behavior:none;touch-action:none}
+body[data-supplied=true]{position:fixed;inset:0;margin:0;overflow:hidden;overscroll-behavior:none;touch-action:none}
+body[data-supplied=true] #shell{position:fixed;inset:0;display:block;width:auto;height:auto;min-height:0;max-width:none;margin:0;padding:0;overflow:hidden;touch-action:none;background:#191a17}
+body[data-supplied=true] #skinRig{position:absolute;margin:0;max-width:none;max-height:none;aspect-ratio:auto;border-radius:0;touch-action:none}
+#skinScreen #dosItems,#skinScreen #floorButtons{touch-action:pan-y}
+/* Flex is a see-through overlay: draw its buttons over the game screen, as the emulator does. */
+/* Black surround so any bars blend with Scriptable's own black safe areas. */
+body[data-supplied=true],body[data-supplied=true] #shell{background:#000}

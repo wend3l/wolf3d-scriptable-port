@@ -1,0 +1,16 @@
+# Game data you own never goes into git
+*.WL6
+*.WL1
+*.wl6
+*.wl1
+*.SOD
+*.SDM
+personal/
+release/
+tests/synthetic-wl6/
+node_modules/
+downloads/
+__pycache__/
+*.py[cod]
+.DS_Store
+docs/previews/_before-*.png

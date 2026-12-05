@@ -1,0 +1,23 @@
+--- a/js/sound.js
++++ b/js/sound.js
+@@ -1,3 +1,4 @@
++// Modified by Wolf3D Scriptable Port contributors (2026-12-04 and 2026-12-05). See patches/ and NOTICE.md.
+ /*
+ * ===========================================================================
+ * 
+@@ -180,7 +181,7 @@
+         }
+     }
+     
+-    if (Modernizr.audio) {
++    if (typeof Modernizr !== "undefined" && Modernizr.audio) {
+         return {
+             startSound : startSound,
+             startMusic : startMusic,
+@@ -205,4 +206,4 @@
+             init : Wolf.noop
+         }
+     }
+-})();
+\ No newline at end of file
++})();

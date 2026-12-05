@@ -1,0 +1,61 @@
+/* Field Radio skin (original, CC0). The case is an SVG; these rules draw the
+   live buttons on top of it, including their pressed states. */
+body[data-skin=field] #skinRig .skin-key{
+ position:absolute;border:0;padding:0;margin:0;cursor:pointer;touch-action:none;
+ -webkit-tap-highlight-color:transparent;font:700 11px/1 "Courier New",ui-monospace,monospace;letter-spacing:.06em;
+ color:#22241a;background:linear-gradient(#efe6c6,#cbbf98);border-radius:9px;
+ box-shadow:0 4px 0 #3a3c28,0 6px 8px #0006,inset 0 1px 0 #fff8;transition:transform 40ms,box-shadow 40ms,filter 40ms}
+body[data-skin=field] #skinRig .skin-key::after{content:"";position:absolute;inset:0;display:grid;place-items:center}
+body[data-skin=field] #skinRig .skin-key:is([data-manickey=a],[data-manickey=b],[data-manickey=x],[data-manickey=y]){border-radius:50%;font-size:12px}
+body[data-skin=field] #skinRig .skin-key[data-manickey=a]{background:radial-gradient(circle at 35% 30%,#ffb26b,#ff7f20 55%,#c95608);color:#2a1400}
+body[data-skin=field] #skinRig .skin-key[data-manickey=b]{background:radial-gradient(circle at 35% 30%,#f4ecd2,#d9cfae 55%,#a89f80)}
+body[data-skin=field] #skinRig .skin-key:is([data-manickey=x],[data-manickey=y]){background:radial-gradient(circle at 35% 30%,#9aa077,#6b6f4a 60%,#45482f);color:#efe6c6}
+body[data-skin=field] #skinRig .skin-key:is([data-manickey=select],[data-manickey=start],[data-manickey=menu],[data-manickey=plain]){border-radius:17px;background:linear-gradient(#3b3d2b,#26281c);color:#d9cfae;font-size:10px;box-shadow:0 3px 0 #15160f,inset 0 1px 0 #fff2}
+body[data-skin=field] #skinRig .skin-key[data-manickey=a]::after{content:"FIRE"}
+body[data-skin=field] #skinRig .skin-key[data-manickey=b]::after{content:"USE"}
+body[data-skin=field] #skinRig .skin-key[data-manickey=x]::after{content:"STRAFE"}
+body[data-skin=field] #skinRig .skin-key[data-manickey=y]::after{content:"RUN"}
+body[data-skin=field] #skinRig .skin-key[data-manickey=l1]::after{content:"\2190 SIDE"}
+body[data-skin=field] #skinRig .skin-key[data-manickey=r1]::after{content:"SIDE \2192"}
+body[data-skin=field] #skinRig .skin-key[data-manickey=l2]::after{content:"WPN 1"}
+body[data-skin=field] #skinRig .skin-key[data-manickey=r2]::after{content:"WPN 2"}
+body[data-skin=field] #skinRig .skin-key[data-manickey=l3]::after{content:"\25C0 WPN"}
+body[data-skin=field] #skinRig .skin-key[data-manickey=r3]::after{content:"WPN \25B6"}
+body[data-skin=field] #skinRig .skin-key[data-manickey=select]::after{content:"FLR"}
+body[data-skin=field] #skinRig .skin-key[data-manickey=start]::after{content:"\25AE\25AE"}
+body[data-skin=field] #skinRig .skin-key[data-manickey=menu]::after{content:"\2699"}
+body[data-skin=field] #skinRig .skin-key[data-manickey=plain]::after{content:"PLAIN"}
+/* Pressed: the cap sinks into the case, its shadow collapses and it glows. */
+body[data-skin=field] #skinRig .skin-key:active,
+body[data-skin=field] #skinRig .skin-key.held{transform:translateY(4px);box-shadow:0 0 0 #3a3c28,0 1px 2px #0008,inset 0 2px 5px #0007;filter:brightness(1.12) saturate(1.2)}
+body[data-skin=field] #skinRig .skin-key.held{outline:2px solid #ffd2a6;outline-offset:2px}
+/* D-pad arrows sit on the four arms of the drawn cross and stay clearly visible. */
+body[data-skin=field] #skinRig #dpad{
+ display:grid;grid-template:1fr 1fr 1fr/1fr 1fr 1fr;place-items:stretch;
+ background:transparent;border:0;box-shadow:none;z-index:9}
+body[data-skin=field] #skinRig #dpad .pad-center{display:none;background:transparent;border:0}
+body[data-skin=field] #skinRig #dpad button{
+ display:grid;place-items:center;margin:0;padding:0;
+ background:transparent;border:0;box-shadow:none;color:#efe6c6}
+body[data-skin=field] #skinRig #dpad button[data-key=UP]{grid-area:1/2}
+body[data-skin=field] #skinRig #dpad button[data-key=LEFT]{grid-area:2/1}
+body[data-skin=field] #skinRig #dpad button[data-key=RIGHT]{grid-area:2/3}
+body[data-skin=field] #skinRig #dpad button[data-key=DOWN]{grid-area:3/2}
+body[data-skin=field] #skinRig #dpad button svg{
+ display:block;margin:auto;width:62%;height:62%;fill:#f3ead0;opacity:1;
+ filter:drop-shadow(0 1px 0 #15160f) drop-shadow(0 0 2px #15160f)}
+body[data-skin=field] #skinRig #dpad button.held{background:radial-gradient(circle,#ff7f2088,#ff7f2000 70%)}
+body[data-skin=field] #skinRig #dpad button.held svg{fill:#ffb26b;transform:scale(1.12);filter:drop-shadow(0 0 2px #ff7f20)}
+body[data-skin=field] #skinRig #skinArt{z-index:0}
+body[data-skin=field] #skinRig .skin-key,body[data-skin=field] #skinRig #dpad{z-index:9}
+/* Plain layouts: bigger tap targets and safe-area padding. */
+#controls button,#utility button{min-height:48px;min-width:48px}
+#shell{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
+body[data-supplied=true] #skinRig{margin-top:env(safe-area-inset-top)}
+/* Boot splash shown by the launcher's loading page and until the game is ready. */
+#bootSplash{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;background:#1c1d14;color:#d9cfae;font:700 14px "Courier New",monospace;letter-spacing:.12em;text-align:center}
+#bootSplash .bar{width:180px;height:8px;border:2px solid #6b6f4a;margin:14px auto 0;border-radius:4px;overflow:hidden}
+#bootSplash .bar i{display:block;height:100%;width:30%;background:#ff7f20;animation:bootbar 1.1s infinite ease-in-out}
+#bootSplash small{display:block;margin-top:10px;color:#8f8a70;font-size:11px;letter-spacing:.05em;max-width:300px}
+@keyframes bootbar{0%{transform:translateX(-100%)}100%{transform:translateX(330%)}}
+#cover h2#headline{color:#ffd9a8!important;text-shadow:0 2px 0 #0008}

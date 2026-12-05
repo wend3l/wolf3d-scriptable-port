@@ -1,0 +1,41 @@
+<body><div id="skinViewport" aria-hidden="true"></div><main id="shell">
+<header><div><p class="kicker">WOLF3D SCRIPTABLE PORT - OFFLINE</p><h1>WOLF3D SCRIPTABLE PORT</h1></div><span class="mark">{{VERSION}}</span></header>
+<section id="skinRig" aria-label="Field Radio skin" hidden>
+  <img id="skinArt" alt="" draggable="false">
+  <div id="skinScreen"></div>
+  <div id="skinControls"></div>
+</section>
+<div id="stage"><div id="game" tabindex="-1"><div class="renderer"><div class="ceiling"></div><div class="floor"></div><div class="player-weapon"></div><div class="damage-flash overlay"></div><div class="bonus-flash overlay"></div><div class="death overlay"></div><div class="pause overlay"></div></div><div class="loading" hidden></div></div>
+<div id="cover"><div><p class="kicker" id="eyebrow">ORIGINAL TEST MAP</p><h2 id="headline">Relay Station</h2><p id="subtitle">Find the exit switch behind the metal door.</p><dl id="floorStats" hidden></dl><button class="accent" id="start">Start demo</button><button type="button" class="accent" id="pickFromTitle" hidden>Choose floor</button></div></div></div>
+<div id="hud"><div><small>HEALTH</small><output id="hp">100</output></div><div><small>AMMO</small><output id="ammo">8</output></div><img id="hudFace" alt="" draggable="false" hidden><div><small>LIVES</small><output id="lives">3</output></div><div><small>SCORE</small><output id="score">0</output></div><canvas id="dosHud" width="320" height="40" role="img" aria-label="Status bar" hidden></canvas></div>
+<p role="status" id="toast"></p>
+<div id="controls"><div class="pad" id="dpad" role="group" aria-label="Move and turn"><button aria-label="Move forward" data-key="UP" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16L12 6l8 10z"/></svg></button><button aria-label="Turn left" data-key="LEFT" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8 2-2-6-6 6-6z"/></svg></button><span class="pad-center" aria-hidden="true"></span><button aria-label="Turn right" data-key="RIGHT" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8-2-2 6-6-6-6z"/></svg></button><button aria-label="Move backward" data-key="DOWN" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8 10 8-10z"/></svg></button></div><div class="actions"><button data-key="X" disabled><span class="action-letter">A</span><span class="action-word">FIRE</span></button><button data-key="SPACE" disabled><span class="action-letter">B</span><span class="action-word">USE</span></button><button data-key="Z" class="extra-action" aria-label="Strafe modifier" disabled><span class="action-letter">X</span><span class="action-word">STRAFE</span></button><button data-key="SHIFT" class="extra-action" aria-label="Run modifier" disabled><span class="action-letter">Y</span><span class="action-word">RUN</span></button></div></div>
+<div id="utility" class="utility"><button id="pause" disabled>Pause</button><button type="button" id="dosMenu">Options</button><button id="levels" hidden>Floors</button><button id="import">Import maps</button><input hidden multiple type="file" id="files"></div>
+<p class="foot">Hold the arrows to move or turn. USE opens doors and flips the exit switch. Keyboard: arrows, X, Space, P. <span id="editionNote">The demo uses new art and sound.</span></p>
+</main>
+<section id="splash" aria-labelledby="splashName" hidden>
+  <div class="boot-case">
+    <div class="boot-head"><span id="splashName">WOLF3D SCRIPTABLE PORT</span><span class="splash-led">SYSTEM READY</span></div>
+    <div class="boot-display"><img id="splashArt" alt="Title screen from your game data" draggable="false" hidden><strong id="splashWordmark">WOLF3D<br>SCRIPTABLE PORT</strong></div>
+    <div class="boot-meta"><div id="splashEdition">{{EDITION_LABEL}}<small id="bossCaption">{{EDITION_NOTE}}</small></div></div>
+    <div class="boot-actions"><button type="button" class="boot-key primary" id="splashStart">Start game</button><button type="button" class="boot-key" id="splashFloors">Choose floor</button><button type="button" class="boot-key" id="splashOptions">Options</button></div>
+  </div>
+</section>
+<section id="floorDialog" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="floorTitle" hidden>
+  <div class="floor-panel">
+    <div class="floor-top"><p class="kicker">YOUR GAME DATA</p><h2 id="floorTitle">Choose a floor</h2></div>
+    <p class="floor-note" id="floorNote"></p>
+    <div id="floorButtons" aria-label="Floors"></div>
+    <button type="button" id="floorCancel">Back</button>
+  </div>
+</section>
+<section id="dosOverlay" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="dosHeading" hidden>
+ <div class="dos-panel">
+  <header class="dos-heading"><img id="dosBanner" alt="" hidden draggable="false"><h2 id="dosHeading">Options</h2></header>
+  <p id="dosHint" class="dos-hint" hidden></p>
+  <div id="dosItems"></div>
+  <p id="dosStatus" role="status"></p>
+  <button type="button" id="dosBack">Back</button>
+ </div>
+</section>
+<div id="dosLoading" role="status" hidden><div class="load-bezel"><img id="dosLoadingArt" alt="Loading" hidden draggable="false"><p>LOADING <span id="dosLoadingFloor">1</span></p><div class="load-rail"><i></i></div></div></div>

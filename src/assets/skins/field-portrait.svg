@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="375" height="812" viewBox="0 0 375 812">
+<defs>
+ <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7b7f57"/><stop offset="1" stop-color="#6b6f4a"/></linearGradient>
+ <pattern id="grain" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 6L6 0" stroke="#5d6141" stroke-width=".7"/></pattern>
+</defs>
+<rect width="375" height="812" fill="#000"/>
+<rect x="4" y="4" width="367" height="804" rx="34" fill="url(#body)" stroke="#4a4d33" stroke-width="4"/>
+<rect x="14" y="14" width="347" height="784" rx="26" fill="url(#grain)" opacity=".5"/>
+<rect x="14" y="61" width="348" height="284" rx="14" fill="#d9cfae" stroke="#a89f80" stroke-width="2"/>
+<rect x="24" y="87" width="328" height="248" rx="6" fill="#22241a"/>
+<text x="26" y="79" font-family="Courier New, monospace" font-weight="700" font-size="11" letter-spacing="2" fill="#4d4a3a">FIELD RADIO  &#183;  PR-1</text>
+<circle cx="342" cy="75" r="5" fill="#ff7f20"/><circle cx="342" cy="75" r="2" fill="#ffe1bf"/>
+<circle cx="99.0" cy="595.0" r="85.0" fill="#4a4d33" opacity=".55"/>
+<path d="M78.0 520 h42.00000000000001 v54.0 h54.0 v42.00000000000001 h-54.0 v54.0 h-42.00000000000001 v-54.0 h-54.0 v-42.00000000000001 h54.0 z" fill="#2c2e22" stroke="#15160f" stroke-width="3"/>
+<circle cx="124" cy="358" r="3.6" fill="#4a4d33"/><circle cx="138" cy="358" r="3.6" fill="#4a4d33"/><circle cx="152" cy="358" r="3.6" fill="#4a4d33"/><circle cx="166" cy="358" r="3.6" fill="#4a4d33"/><circle cx="180" cy="358" r="3.6" fill="#4a4d33"/><circle cx="194" cy="358" r="3.6" fill="#4a4d33"/><circle cx="208" cy="358" r="3.6" fill="#4a4d33"/><circle cx="222" cy="358" r="3.6" fill="#4a4d33"/><circle cx="236" cy="358" r="3.6" fill="#4a4d33"/><circle cx="250" cy="358" r="3.6" fill="#4a4d33"/><circle cx="124" cy="372" r="3.6" fill="#4a4d33"/><circle cx="138" cy="372" r="3.6" fill="#4a4d33"/><circle cx="152" cy="372" r="3.6" fill="#4a4d33"/><circle cx="166" cy="372" r="3.6" fill="#4a4d33"/><circle cx="180" cy="372" r="3.6" fill="#4a4d33"/><circle cx="194" cy="372" r="3.6" fill="#4a4d33"/><circle cx="208" cy="372" r="3.6" fill="#4a4d33"/><circle cx="222" cy="372" r="3.6" fill="#4a4d33"/><circle cx="236" cy="372" r="3.6" fill="#4a4d33"/><circle cx="250" cy="372" r="3.6" fill="#4a4d33"/>
+<text x="28" y="420" font-family="Courier New, monospace" font-weight="700" font-size="11" letter-spacing="1.2" fill="#d9cfae">WOLF3D SCRIPTABLE PORT</text>
+<rect x="161.5" y="796" width="52" height="5" rx="2.5" fill="#4a4d33"/>
+</svg>

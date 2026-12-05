@@ -1,0 +1,21 @@
+--- a/js/player.js
++++ b/js/player.js
+@@ -1,3 +1,4 @@
++// Modified by Wolf3D Scriptable Port contributors (2026-12-04 and 2026-12-05). See patches/ and NOTICE.md.
+ /*
+ * ===========================================================================
+ * 
+@@ -499,7 +500,7 @@
+                         break;
+                     }
+                     Wolf.Weapon.fireLead(game, player);
+-                    player.ammo[Wolf.AMMO_BULLETS]--;
++                    if (!game.pocketCheats?.ammo) player.ammo[Wolf.AMMO_BULLETS]--;
+                     break;
+                 case 2:
+                     Wolf.Weapon.fireHit(game, player);
+@@ -812,3 +813,4 @@
+     };
+ 
+ })();
++

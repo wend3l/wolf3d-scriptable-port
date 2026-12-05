@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; connect-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; media-src data: blob:; form-action 'none'; base-uri 'none'">
+<title>Wolf3D Scriptable Port</title><style>
+{{STYLE}}
+{{SKIN_CSS}}
+</style></head>
+{{BODY}}
+<div id="bootSplash" role="status"><div>WOLF3D SCRIPTABLE PORT<div class="bar"><i></i></div><small id="bootMsg">Loading...</small></div></div>
+<script>
+// Page-side watchdog: if the game has not started after 25 s, say so instead of hanging.
+window.__pocketBoot = Date.now();
+setTimeout(function () {
+  if (window.PocketReady) return;
+  var m = document.getElementById('bootMsg');
+  if (m) m.textContent = 'Still starting... If this does not finish, close the window and run the script again. ' + (window.PocketBootError || '');
+}, 25000);
+window.addEventListener('error', function (e) { window.PocketBootError = String(e.message || e); });
+</script>
+<script id="pocket-native-state" type="application/json">null</script>
+{{USER_FILES}}
+<script>
+{{JQUERY}}
+</script>
+{{ENGINE}}
+<script>
+{{PALETTE}}
+{{ART}}
+const suppliedSkins={{SKINS_JSON}};
+window.PocketOPL="{{OPL_B64}}";
+window.PocketBuild={{BUILD_INFO}};
+let classic=null;
+</script>
+<script>
+{{POCKET}}
+</script>
+<script>
+{{WL6DATA}}
+</script>
+<script>
+{{BOOT}}
+</script>
+</body></html>

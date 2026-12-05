@@ -1,0 +1,73 @@
+--- a/js/input.js
++++ b/js/input.js
+@@ -1,3 +1,4 @@
++// Modified by Wolf3D Scriptable Port contributors (2026-12-04 and 2026-12-05). See patches/ and NOTICE.md.
+ /*
+ * ===========================================================================
+ * 
+@@ -39,6 +40,10 @@
+         mouseX = -1, mouseY = -1,
+         mouseMoveX = 0, mouseMoveY = 0;
+     
++    function isUI(target) {
++        return target && target.closest && target.closest("button, select, input, textarea, [role=dialog]");
++    }
++
+     function init() {
+         var game = $("#game"),
+             main = $("#main"),
+@@ -49,6 +54,8 @@
+             
+             $(document)
+                 .on("keydown", function(e) {
++                    // Let the focused button handle Enter/Space. Keep gameplay arrows and P working.
++                    if (isUI(e.target) && (e.keyCode===13 || e.keyCode===32 || e.target.closest("[role=dialog]"))) return;
+                     e.preventDefault();
+                     
+                     if (!Wolf.Game.isPlaying()) {
+@@ -63,6 +70,7 @@
+                     }
+                 })
+                 .on("keyup", function(e) {
++                    if (isUI(e.target) && (e.keyCode===13 || e.keyCode===32 || e.target.closest("[role=dialog]"))) return;
+                     e.preventDefault();
+                     if (!Wolf.Game.isPlaying()) {
+                         return;
+@@ -70,7 +78,7 @@
+                     keys[e.keyCode] = false;
+                 })
+                 .on("keypress", function(e) {
+-                    e.preventDefault();
++                    if (!isUI(e.target)) e.preventDefault();
+                 })
+                 .on("contextmenu", function(e) {
+                     e.preventDefault();
+@@ -79,11 +87,12 @@
+                     e.preventDefault();
+                 })
+                 .on("mousedown", function(e) {
++                    if (isUI(e.target)) return;
+                     window.focus();
+                     e.preventDefault();
+                 })
+                 .on("mouseup", function(e) {
+-                    e.preventDefault();
++                    if (!isUI(e.target)) e.preventDefault();
+                 });
+                 
+             $("#game")
+@@ -269,6 +278,7 @@
+     
+     return {
+         init : init,
++        setTouchKey : function(k, down) { keys[Wolf.Keys[k]] = !!down; },
+         reset : reset,
+         resetMouse : resetMouse,
+         checkKeys : checkKeys,
+@@ -356,4 +366,4 @@
+     F10     : 121,
+     F11     : 122,
+     F12     : 123    
+-};
+\ No newline at end of file
++};

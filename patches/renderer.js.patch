@@ -1,0 +1,79 @@
+--- a/js/renderer.js
++++ b/js/renderer.js
+@@ -1,3 +1,4 @@
++// Modified by Wolf3D Scriptable Port contributors (2026-12-04 and 2026-12-05). See patches/ and NOTICE.md.
+ /*
+ * ===========================================================================
+ * 
+@@ -41,12 +42,12 @@
+ Wolf.Renderer = (function() {
+     
+     var slices = [],
+-        useBackgroundImage = Wolf.ISWEBKIT,
++        useBackgroundImage = true,
+         texturePath = "art/walls-shaded/" + Wolf.TEXTURERESOLUTION + "/",
+         spritePath = "art/sprites/" + Wolf.TEXTURERESOLUTION + "/",
+         sprites = [],
+         maxDistZ = 64 * 0x10000,
+-        hasInit = false;
++        hasInit = false,
+         visibleSprites = [];
+         
+     var TILESHIFT = Wolf.TILESHIFT,
+@@ -210,12 +211,11 @@
+             z = (maxDistZ - proc.dist) >> 0,
+             itop;
+             
+-        if (Wolf.ISXP && Wolf.ISFIREFOX) {
+-            itop = (proc.texture % 2) ? 0 : -height;
+-        } else {
+-            itop = -(proc.texture-1) * height;
+-            textureSrc = "art/walls-shaded/64/walls.png";
+-        }
++        if (!slice) return;
++        if (!Number.isFinite(height) || height <= 0) { sliceStyle.visibility = "hidden"; return; }
++        sliceStyle.visibility = "visible";
++        itop = 0;
++        textureSrc = Pocket.wall(proc.texture-1);
+        
+         if (image._src != textureSrc) {
+             image._src = textureSrc;
+@@ -231,11 +231,7 @@
+         }
+         if (image._height != height) {
+             sliceStyle.height = (image._height = height) + "px";
+-            if (Wolf.ISXP && Wolf.ISFIREFOX) {
+-                imgStyle.height = (height * 2) + "px";
+-            } else {
+-                imgStyle.height = (height * 120) + "px";
+-            }
++            imgStyle.height = height + "px";
+         }
+         
+         if (image._itop != itop) {
+@@ -354,8 +350,7 @@
+             
+             divStyle.top = (YRES / 2 - size / 2) + "px";
+ 
+-            texture = Wolf.Sprites.getTexture(vis.sprite.tex[0]);
+-            textureSrc = spritePath + texture.sheet;
++            textureSrc = Pocket.sprite(vis.sprite.tex[0]);
+ 
+             if (image._src != textureSrc) {
+                 image._src = textureSrc;
+@@ -367,8 +362,8 @@
+             }
+ 
+             z = (maxDistZ - dist) >> 0;
+-            width = texture.num * size;
+-            left = -texture.idx * size;
++            width = size;
++            left = 0;
+                 
+             if (div._zIndex != z) {
+                 divStyle.zIndex = div._zIndex = z;
+@@ -432,3 +427,4 @@
+     };
+ 
+ })();
++
